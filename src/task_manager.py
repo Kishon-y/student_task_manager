@@ -56,3 +56,22 @@ def view_tasks():
         )
 
     return output
+
+def complete_task(task_id):
+    """Mark a task as completed."""
+    tasks = load_tasks()
+
+    for task in tasks:
+        if task["id"] == task_id:
+
+            if task["completed"]:
+                return "Task is already completed!"
+
+            task["completed"] = True
+
+            with open(FILE_PATH, "w") as file:
+                json.dump(tasks, file, indent=4)
+
+            return f"Task {task_id} marked as completed!"
+
+    return f"Task with ID {task_id} not found!"
